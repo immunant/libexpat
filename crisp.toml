@@ -27,7 +27,10 @@ output_dir = "translated_rust"
 name = "libexpat"
 configure_cmds = [
   "mkdir build",
-  "cd build && sh ../expat/configure --without-xmlwf --without-examples",
+  # Force clang-19 during configure so the compile flags match what c2rust
+  # needs; explicitly disable the use of C23 because c2rust doesn't support
+  # nullptr_t defined in <stddef.h>.
+  "cd build && sh ../expat/configure --without-xmlwf --without-examples CC=clang-19 ac_cv_prog_cc_c23=no",
 ]
 # We should build libexpat.la instead, but we need libtestpat.la instead
 # so we have a build that is compatible with the test binaries
