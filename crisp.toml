@@ -25,6 +25,7 @@ output_dir = "translated_rust"
 
 [[transpile.artifacts]]
 name = "libexpat"
+# Make sure to run `(cd expat && ./buildconf.sh)` locally before starting crisp
 configure_cmds = [
   "mkdir build",
   # Force clang-19 during configure so the compile flags match what c2rust
